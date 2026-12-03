@@ -1,3 +1,5 @@
+
+
 namespace Recept.Models;
 
 /// <summary>
@@ -5,10 +7,9 @@ namespace Recept.Models;
 /// </summary>
 public class Ingredient
 {
+    public int Id { get; set; }
+    public int RecipeId { get; set; }
     public string Name { get; set; } = "";
     public decimal Amount { get; set; }
     public string Unit { get; set; } = "";
-
-    // Du behöver bygga ut detta mer.
-    // Väljer ni en relationsdatabas behöver ingrediensen troligen ett Id och en koppling till sitt recept.
 }

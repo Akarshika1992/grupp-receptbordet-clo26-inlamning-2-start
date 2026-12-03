@@ -1,16 +1,20 @@
 namespace Recept.Models;
 
 /// <summary>
-/// Ett recept. Minimal modell: bara det som README:n kräver.
+/// Ett recept med kategori, valfri anteckning och den kock som skapade det.
 /// </summary>
 public class Recipe
 {
     public int Id { get; set; }
     public string Name { get; set; } = "";
     public int Servings { get; set; }
-    public List<Ingredient> Ingredients { get; set; } = new();
+    public string? Note { get; set; }
 
-    // Du behöver bygga ut detta mer.
-    // Beställningen kräver kategori, en valfri anteckning och vilken kock som skapat receptet.
-    // När ni lägger till fälten: uppdatera även UI/RecipeMenu.cs så att användaren kan fylla i dem.
+    public int CategoryId { get; set; }
+    public Category? Category { get; set; }
+
+    public int? ChefId { get; set; }
+    public Chef? Chef { get; set; }
+
+    public List<Ingredient> Ingredients { get; set; } = new();
 }

@@ -8,7 +8,6 @@ public class Category
     public int Id { get; set; }
     public string Name { get; set; } = "";
 
-    // Du behöver bygga ut detta mer.
-    // Beställningen kräver en gräns för hur många gånger per vecka kategorin får förekomma,
-    // och att "Övrigt" aldrig kan tas bort.
+    /// <summary>Högsta antal gånger per vecka kategorin får förekomma. Null betyder ingen gräns.</summary>
+    public int? WeeklyLimit { get; set; }
 }
