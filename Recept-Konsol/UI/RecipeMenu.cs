@@ -129,7 +129,7 @@ public class RecipeMenu
     {
         foreach (Chef chef in _repository.GetAllChefs())
         {
-            Console.WriteLine($"{chef.Id}. {chef.FirstName} {chef.LastName}");
+            Console.WriteLine($"{chef.Id}. {chef.FirstName} ");
         }
     }
 
@@ -139,11 +139,7 @@ public class RecipeMenu
         var chef = new Chef
         {
             FirstName = ConsoleInput.ReadRequiredText("Förnamn"),
-            LastName = ConsoleInput.ReadText("Efternamn"),
-            BirthDate = ConsoleInput.ReadDate("Födelsedatum"),
-            HairColor = ConsoleInput.ReadText("Hårfärg"),
-            HeightCm = ConsoleInput.ReadInt("Längd i cm", min: 0, max: 300),
-            Religion = ConsoleInput.ReadText("Religion"),
+           
         };
 
         _repository.AddChef(chef);
