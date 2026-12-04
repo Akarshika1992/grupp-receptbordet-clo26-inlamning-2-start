@@ -4,7 +4,7 @@ namespace Recept.Services;
 
 /// <summary>
 /// Kontraktet mellan gränssnittet och datalagret. Menyn känner bara till det här interfacet,
-/// så ni kan byta InMemoryRecipeRepository mot en riktig databas utan att röra menyn.
+/// så att databasen kan bytas utan att röra menyn.
 /// </summary>
 public interface IRecipeRepository
 {
@@ -17,5 +17,12 @@ public interface IRecipeRepository
     List<Chef> GetAllChefs();
     void AddChef(Chef chef);
 
-    // Du behöver bygga ut detta mer: metoder för kategorier och veckoplan när ni sparar dem i databasen.
+    List<Category> GetAllCategories();
+    Category? GetCategory(int id);
+    Category? GetCategoryByName(string name);
+    void AddCategory(Category category);
+    void SetCategoryLimit(int categoryId, int maxPerWeek);
+
+    /// <summary>Flyttar recepten till en annan kategori och tar bort kategorin, i ett enda steg.</summary>
+    void MoveRecipesAndDeleteCategory(int categoryId, int targetCategoryId);
 }
