@@ -10,4 +10,8 @@ public class Category
 
     /// <summary>Högsta antal gånger per vecka kategorin får förekomma. Null betyder ingen gräns.</summary>
     public int? WeeklyLimit { get; set; }
+    
+    /// <summary>Namnet på kategorin som aldrig kan tas bort.</summary>
+    public const string FallbackName = "Övrigt";
+    
 }
