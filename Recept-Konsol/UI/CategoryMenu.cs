@@ -30,7 +30,8 @@ public class CategoryMenu
         foreach (Category category in _categories.GetAll())
         {
             // Du behöver bygga ut detta mer: visa gränsen per vecka när Category har det fältet.
-            Console.WriteLine($"{category.Id}. {category.Name}");
+            string limit = category.WeeklyLimit is int max ? $"gräns {max} per vecka" : "ingen gräns";
+            Console.WriteLine($"{category.Id}. {category.Name} ({limit})");
         }
     }
 

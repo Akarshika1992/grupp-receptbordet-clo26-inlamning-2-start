@@ -3,27 +3,65 @@ using Recept.Models;
 namespace Recept.Services;
 
 /// <summary>
-/// Ska byggas av er. GetAll visar demodata så att sidan går att titta på.
-/// Övriga metoder kastar NotImplementedException, och menyn visar då "Inte implementerat ännu".
+/// Regler för kategorier. Själva sparandet sker i repositoryt.
 /// </summary>
 public class CategoryService : ICategoryService
 {
-    // DEMO: en fast lista som inte sparas någonstans. Ersätt med kategorier från databasen.
-    // Standardlistan ska alltid finnas: Frukost, Lunch, Middag, Efterrätt, Bakning och Övrigt.
-    public List<Category> GetAll() =>
-    [
-        new Category { Id = 1, Name = "Frukost" },
-        new Category { Id = 2, Name = "Lunch" },
-        new Category { Id = 3, Name = "Middag" },
-        new Category { Id = 4, Name = "Efterrätt" },
-        new Category { Id = 5, Name = "Bakning" },
-        new Category { Id = 6, Name = "Övrigt" },
-    ];
+    private readonly IRecipeRepository _repository;
 
-    // Tom kategori ska ge ett tydligt felmeddelande. Kasta ArgumentException, så visar menyn texten.
-    public void Add(string name) => throw new NotImplementedException();
+    public CategoryService(IRecipeRepository repository)
+    {
+        _repository = repository;
+    }
 
-    public void Delete(int categoryId) => throw new NotImplementedException();
+    public List<Category> GetAll() => _repository.GetAllCategories();
 
-    public void SetWeeklyLimit(int categoryId, int maxPerWeek) => throw new NotImplementedException();
+    public void Add(string name)
+    {
+        string trimmed = name.Trim();
+
+        if (trimmed.Length == 0)
+        {
+            throw new ArgumentException("Kategorins namn får inte vara tomt.");
+        }
+
+        if (_repository.GetCategoryByName(trimmed) is not null)
+        {
+            throw new ArgumentException($"Kategorin \"{trimmed}\" finns redan.");
+        }
+
+        _repository.AddCategory(new Category { Name = trimmed });
+    }
+
+    public void Delete(int categoryId)
+    {
+        Category category = _repository.GetCategory(categoryId)
+            ?? throw new ArgumentException($"Det finns ingen kategori med nummer {categoryId}.");
+
+        if (string.Equals(category.Name, Category.FallbackName, StringComparison.OrdinalIgnoreCase))
+        {
+            throw new ArgumentException($"Kategorin \"{Category.FallbackName}\" kan inte tas bort.");
+        }
+
+        Category fallback = _repository.GetCategoryByName(Category.FallbackName)
+            ?? throw new InvalidOperationException($"Kategorin \"{Category.FallbackName}\" saknas i databasen.");
+
+        // Recepten flyttas till "Övrigt" innan kategorin tas bort (önskemål 3).
+        _repository.MoveRecipesAndDeleteCategory(categoryId, fallback.Id);
+    }
+
+    public void SetWeeklyLimit(int categoryId, int maxPerWeek)
+    {
+        if (maxPerWeek < 1)
+        {
+            throw new ArgumentException("Gränsen måste vara minst 1.");
+        }
+
+        if (_repository.GetCategory(categoryId) is null)
+        {
+            throw new ArgumentException($"Det finns ingen kategori med nummer {categoryId}.");
+        }
+
+        _repository.SetCategoryLimit(categoryId, maxPerWeek);
+    }
 }

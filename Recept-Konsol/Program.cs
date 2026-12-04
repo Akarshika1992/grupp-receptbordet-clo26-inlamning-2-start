@@ -32,7 +32,7 @@ catch (Exception ex)
 }
 
 // De här tre ska ni bygga. Tills dess visar menyn "Inte implementerat ännu".
-ICategoryService categories = new CategoryService();
+ICategoryService categories = new CategoryService(repository);
 IMealPlanService mealPlan = new MealPlanService();
 IRecipeCalculator calculator = new RecipeCalculator();
 
