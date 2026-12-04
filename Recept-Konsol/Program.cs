@@ -2,6 +2,7 @@
 using System.Globalization;
 using System.Text;
 using Microsoft.Extensions.Configuration;
+using Recept.Data;
 using Recept.Services;
 using Recept.UI;
 
@@ -18,12 +19,17 @@ var config = new ConfigurationBuilder()
 
 string? connectionString = config["DB_CONNECTION"];
 
-// Byt den här raden när ni har en riktig databas, till exempel:
-//   IRecipeRepository repository = new MongoRecipeRepository(connectionString);
-// Er databasklass ska skapa databasen och seeda exempeldata vid första start, om den är tom.
-// Här passar till exempel mönstret Factory: en klass som väljer och skapar rätt repository
-// utifrån konfigurationen, så att Program.cs inte behöver känna till varje databasklass.
-IRecipeRepository repository = new InMemoryRecipeRepository();
+// Fabriken skapar databasen, seedar den om den är tom och returnerar rätt repository.
+IRecipeRepository repository;
+try
+{
+    repository = RepositoryFactory.Create(connectionString);
+}
+catch (Exception ex)
+{
+    Console.WriteLine($"Kunde inte starta databasen: {ex.Message}");
+    return;
+}
 
 // De här tre ska ni bygga. Tills dess visar menyn "Inte implementerat ännu".
 ICategoryService categories = new CategoryService();
