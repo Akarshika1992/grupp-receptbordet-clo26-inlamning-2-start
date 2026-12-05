@@ -5,7 +5,7 @@ using Recept.Services;
 namespace Recept.Data;
 
 /// <summary>
-/// Sparar och hämtar recept, kockar och kategorier i databasen via EF Core.
+/// Sparar och hämtar recept, kockar, kategorier, veckoplan och varningar i databasen via EF Core.
 /// </summary>
 public class EfRecipeRepository : IRecipeRepository
 {
@@ -32,8 +32,6 @@ public class EfRecipeRepository : IRecipeRepository
     public void AddRecipe(Recipe recipe)
     {
         using var db = new ReceptDbContext(_options);
-        
-
         db.Recipes.Add(recipe);
         db.SaveChanges();
     }
@@ -112,6 +110,47 @@ public class EfRecipeRepository : IRecipeRepository
             .ExecuteUpdate(s => s.SetProperty(r => r.CategoryId, targetCategoryId));
         db.Categories.Where(c => c.Id == categoryId).ExecuteDelete();
         transaction.Commit();
+    }
+
+    public void AddPlannedMeal(PlannedMeal meal)
+    {
+        using var db = new ReceptDbContext(_options);
+        db.PlannedMeals.Add(meal);
+        db.SaveChanges();
+    }
+
+    public List<PlannedMeal> GetPlannedMeals(DateOnly from, DateOnly to)
+    {
+        using var db = new ReceptDbContext(_options);
+        return db.PlannedMeals
+            .Include(m => m.Recipe).ThenInclude(r => r!.Ingredients)
+            .Include(m => m.Recipe).ThenInclude(r => r!.Category)
+            .Where(m => m.Date >= from && m.Date <= to)
+            .OrderBy(m => m.Date)
+            .ToList();
+    }
+
+    public bool WarningIssued(int categoryId, int weekYear, int weekNumber, int percent)
+    {
+        using var db = new ReceptDbContext(_options);
+        return db.IssuedWarnings.Any(w =>
+            w.CategoryId == categoryId &&
+            w.WeekYear == weekYear &&
+            w.WeekNumber == weekNumber &&
+            w.Percent == percent);
+    }
+
+    public void SaveWarning(int categoryId, int weekYear, int weekNumber, int percent)
+    {
+        using var db = new ReceptDbContext(_options);
+        db.IssuedWarnings.Add(new IssuedWarning
+        {
+            CategoryId = categoryId,
+            WeekYear = weekYear,
+            WeekNumber = weekNumber,
+            Percent = percent
+        });
+        db.SaveChanges();
     }
 
     // Hämtar receptet tillsammans med ingredienser, kategori och kock.

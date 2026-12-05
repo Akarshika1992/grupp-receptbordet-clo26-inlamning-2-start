@@ -14,7 +14,7 @@ public static class ShoppingListBuilder
             .GroupBy(ingredient => new
             {
                 Name = NormalizeSpaces(ingredient.Name).ToUpperInvariant(),
-                // Unit = NormalizeSpaces(ingredient.Unit)
+                
                 Unit = NormalizeSpaces(ingredient.Unit).ToUpperInvariant()
             })
             .Select(group => new ShoppingListItem

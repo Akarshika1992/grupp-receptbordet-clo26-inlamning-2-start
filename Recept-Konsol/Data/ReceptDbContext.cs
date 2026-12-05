@@ -17,6 +17,7 @@ public class ReceptDbContext : DbContext
     public DbSet<Chef> Chefs => Set<Chef>();
     public DbSet<Category> Categories => Set<Category>();
     public DbSet<PlannedMeal> PlannedMeals => Set<PlannedMeal>();
+    public DbSet<IssuedWarning> IssuedWarnings => Set<IssuedWarning>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -39,5 +40,10 @@ public class ReceptDbContext : DbContext
             .WithMany()
             .HasForeignKey(r => r.ChefId)
             .OnDelete(DeleteBehavior.SetNull);
+        
+        // Samma varning för samma kategori, vecka och nivå sparas bara en gång.
+        modelBuilder.Entity<IssuedWarning>()
+            .HasIndex(w => new { w.CategoryId, w.WeekYear, w.WeekNumber, w.Percent })
+            .IsUnique();
     }
 }
