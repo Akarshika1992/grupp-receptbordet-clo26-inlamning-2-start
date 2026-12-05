@@ -32,12 +32,7 @@ public class EfRecipeRepository : IRecipeRepository
     public void AddRecipe(Recipe recipe)
     {
         using var db = new ReceptDbContext(_options);
-
-        // Tills menyn frågar efter kategori hamnar nya recept i "Övrigt".
-        if (recipe.CategoryId == 0)
-        {
-            recipe.CategoryId = db.Categories.Single(c => c.Name == Category.FallbackName).Id;
-        }
+        
 
         db.Recipes.Add(recipe);
         db.SaveChanges();

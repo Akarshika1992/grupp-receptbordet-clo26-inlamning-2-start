@@ -41,9 +41,12 @@ public class RecipeMenu
             Servings = ConsoleInput.ReadInt("Antal portioner", min: 1, max: 100),
         };
 
-        // Du behöver bygga ut detta mer: fråga efter kategori, kock och anteckning
-        // när modellen Recipe har de fälten.
+        recipe.CategoryId = AskForCategory().Id;
+        recipe.ChefId = AskForChefId();
 
+        string note = ConsoleInput.ReadText("Anteckning (valfri)");
+        recipe.Note = note.Length == 0 ? null : note;
+        
         Console.WriteLine("Ingredienser. Lämna namnet tomt när du är klar.");
         while (true)
         {
@@ -159,7 +162,7 @@ public class RecipeMenu
         return recipe;
     }
 
-    private void PrintRecipe(Recipe recipe, List<Ingredient> ingredients, int servings)
+        private void PrintRecipe(Recipe recipe, List<Ingredient> ingredients, int servings)
     {
         Console.WriteLine();
         Console.WriteLine($"{recipe.Name}, {servings} portioner");
@@ -168,6 +171,64 @@ public class RecipeMenu
             Console.WriteLine($"  {_calculator.FormatAmount(ingredient.Amount, ingredient.Unit)} {ingredient.Name}");
         }
 
-        // Du behöver bygga ut detta mer: visa kategori, kock och anteckning.
+        Console.WriteLine($"Kategori: {recipe.Category?.Name ?? "-"}");
+        if (recipe.Chef is not null)
+        {
+            Console.WriteLine($"Kock: {recipe.Chef.FirstName}");
+        }
+        if (!string.IsNullOrWhiteSpace(recipe.Note))
+        {
+            Console.WriteLine($"Anteckning: {recipe.Note}");
+        }
+    }
+
+    private Category AskForCategory()
+    {
+        List<Category> categories = _repository.GetAllCategories();
+        foreach (Category category in categories)
+        {
+            Console.WriteLine($"{category.Id}. {category.Name}");
+        }
+
+        while (true)
+        {
+            int id = ConsoleInput.ReadInt("Kategorins nummer", min: 1);
+            Category? chosen = categories.FirstOrDefault(c => c.Id == id);
+            if (chosen is not null)
+            {
+                return chosen;
+            }
+            ConsoleInput.WriteWarning("Det finns ingen kategori med det numret.");
+        }
+    }
+
+    private int? AskForChefId()
+    {
+        List<Chef> chefs = _repository.GetAllChefs();
+        if (chefs.Count == 0)
+        {
+            Console.WriteLine("Det finns inga kockar än. Receptet sparas utan kock.");
+            return null;
+        }
+
+        foreach (Chef chef in chefs)
+        {
+            Console.WriteLine($"{chef.Id}.{chef.FirstName}");
+        }
+
+        while (true)
+        {
+            int id = ConsoleInput.ReadInt("Kockens nummer (0 = ingen kock)", min: 0);
+            if (id == 0)
+            {
+                return null;
+            }
+            if (chefs.Any(c => c.Id == id))
+            {
+                return id;
+            }
+            ConsoleInput.WriteWarning("Det finns ingen kock med det numret.");
+        }
     }
 }
+            
