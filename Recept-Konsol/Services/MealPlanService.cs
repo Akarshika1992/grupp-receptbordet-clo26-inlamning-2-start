@@ -62,7 +62,7 @@ public class MealPlanService : IMealPlanService
         if (count >= limit)
         {
             AddWarningOnce(warnings, category, weekYear, weekNumber, LimitReachedPercent,
-                $"{category.Name} har nått 100 % av gränsen ({count} av {limit})");
+                $"{category.Name} är på 80 % av gränsen");
         }
         else if (count * 100 >= FirstWarningPercent * limit)
         {
