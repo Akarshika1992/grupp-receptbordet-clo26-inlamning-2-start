@@ -33,8 +33,9 @@ catch (Exception ex)
 
 // De här tre ska ni bygga. Tills dess visar menyn "Inte implementerat ännu".
 ICategoryService categories = new CategoryService(repository);
-IMealPlanService mealPlan = new MealPlanService();
+IMealPlanService mealPlan = new MealPlanService(repository);
 IRecipeCalculator calculator = new RecipeCalculator();
+
 
 var recipeMenu = new RecipeMenu(repository, calculator);
 var categoryMenu = new CategoryMenu(categories);

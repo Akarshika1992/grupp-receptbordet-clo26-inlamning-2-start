@@ -1,43 +1,87 @@
-using System.Globalization;
 using Recept.Models;
 
 namespace Recept.Services;
 
 /// <summary>
-/// Ska byggas av er. GetWeekPlan och GetShoppingList visar demodata så att sidorna går att titta på.
-/// PlanMeal kastar NotImplementedException, och menyn visar då "Inte implementerat ännu".
+/// Regler för veckoplanen: planera måltider, visa veckan, bygga inköpslistan och varna
+/// när en kategori närmar sig sin veckogräns.
 /// </summary>
 public class MealPlanService : IMealPlanService
 {
-    // Du behöver bygga ut detta mer: spara måltiden, och returnera varningar vid 80 % och 100 %
-    // av kategorins gräns. Samma 80 %-varning får inte visas igen förrän veckan byts (önskemål 4).
-    // Här passar till exempel mönstret Observer.
-    public List<string> PlanMeal(int recipeId, DateOnly date) => throw new NotImplementedException();
+    private const int FirstWarningPercent = 80;
+    private const int LimitReachedPercent = 100;
 
-    // DEMO: samma påhittade måltider varje vecka. Ersätt med veckans måltider från databasen.
-    // ISOWeek räknar veckonummer med måndag som första dag (önskemål 2).
-    public List<PlannedMeal> GetWeekPlan(int year, int weekNumber)
+    private readonly IRecipeRepository _repository;
+
+    public MealPlanService(IRecipeRepository repository)
     {
-        DateOnly monday = DateOnly.FromDateTime(ISOWeek.ToDateTime(year, weekNumber, DayOfWeek.Monday));
-        return
-        [
-            new PlannedMeal { Id = 1, Date = monday, RecipeId = 2 },
-            new PlannedMeal { Id = 2, Date = monday.AddDays(3), RecipeId = 1 },
-            new PlannedMeal { Id = 3, Date = monday.AddDays(6), RecipeId = 1 },
-        ];
+        _repository = repository;
     }
 
-    // DEMO: en fast lista som visar hur inköpslistan ska se ut för demoveckan ovan
-    // (Tomatsoppa en gång och Pannkakor två gånger). Ersätt med en lista som räknas fram
-    // ur veckoplanen, där samma ingrediens med samma enhet summeras till en rad.
-    public List<ShoppingListItem> GetShoppingList(int year, int weekNumber) =>
-    [
-        new ShoppingListItem { Name = "vetemjöl", Amount = 5m, Unit = "dl" },
-        new ShoppingListItem { Name = "mjölk", Amount = 12m, Unit = "dl" },
-        new ShoppingListItem { Name = "ägg", Amount = 6m, Unit = "st" },
-        new ShoppingListItem { Name = "salt", Amount = 0.5m, Unit = "tsk" },
-        new ShoppingListItem { Name = "krossade tomater", Amount = 400m, Unit = "g" },
-        new ShoppingListItem { Name = "gul lök", Amount = 1m, Unit = "st" },
-        new ShoppingListItem { Name = "grönsaksbuljong", Amount = 3m, Unit = "dl" },
-    ];
+    public List<string> PlanMeal(int recipeId, DateOnly date)
+    {
+        Recipe recipe = _repository.GetRecipe(recipeId)
+            ?? throw new ArgumentException($"Det finns inget recept med nummer {recipeId}.");
+
+        _repository.AddPlannedMeal(new PlannedMeal { Date = date, RecipeId = recipeId });
+
+        return CheckCategoryLimit(recipe.CategoryId, date);
+    }
+
+    public List<PlannedMeal> GetWeekPlan(int year, int weekNumber)
+    {
+        DateOnly monday = WeekHelper.GetMonday(year, weekNumber);
+        return _repository.GetPlannedMeals(monday, monday.AddDays(6));
+    }
+
+    public List<ShoppingListItem> GetShoppingList(int year, int weekNumber)
+    {
+        IEnumerable<Ingredient> ingredients = GetWeekPlan(year, weekNumber)
+            .Where(m => m.Recipe is not null)
+            .SelectMany(m => m.Recipe!.Ingredients);
+
+        return ShoppingListBuilder.Build(ingredients);
+    }
+
+    // Räknar kategorins måltider i veckan och returnerar en varning om en nivå nåtts
+    // som användaren inte redan har sett (önskemål 4).
+    private List<string> CheckCategoryLimit(int categoryId, DateOnly date)
+    {
+        var warnings = new List<string>();
+
+        Category? category = _repository.GetCategory(categoryId);
+        if (category?.WeeklyLimit is not int limit)
+        {
+            return warnings;
+        }
+
+        int weekYear = WeekHelper.GetWeekYear(date);
+        int weekNumber = WeekHelper.GetWeekNumber(date);
+        int count = GetWeekPlan(weekYear, weekNumber).Count(m => m.Recipe?.CategoryId == categoryId);
+
+        if (count >= limit)
+        {
+            AddWarningOnce(warnings, category, weekYear, weekNumber, LimitReachedPercent,
+                $"{category.Name} har nått 100 % av gränsen ({count} av {limit})");
+        }
+        else if (count * 100 >= FirstWarningPercent * limit)
+        {
+            AddWarningOnce(warnings, category, weekYear, weekNumber, FirstWarningPercent,
+                $"{category.Name} är på 80 % av gränsen ({count} av {limit})");
+        }
+
+        return warnings;
+    }
+
+    private void AddWarningOnce(List<string> warnings, Category category, int weekYear,
+        int weekNumber, int percent, string message)
+    {
+        if (_repository.WarningIssued(category.Id, weekYear, weekNumber, percent))
+        {
+            return;
+        }
+
+        _repository.SaveWarning(category.Id, weekYear, weekNumber, percent);
+        warnings.Add(message);
+    }
 }
