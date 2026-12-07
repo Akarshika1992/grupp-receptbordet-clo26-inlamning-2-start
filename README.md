@@ -217,7 +217,7 @@ classDiagram
 | Verktyg | Vad användes det till | Vilka filer / delar | Vad ändrades efter granskning |
 |---------|-----------------------|---------------------|-------------------------------|
 | Claude (Anthropic, chatt) | Förklaringar och kodförslag. Utkast till dokument. | Models, `ReceptDbContext`, `EfRecipeRepository`, `RepositoryFactory`, `DatabaseInitializer`, `CategoryService`, `MealPlanService`, `RecipeCalculator`, README, GRUPP, peer_review_log | Vi testade varje del för hand mot storyerna, tog bort onödiga Chef-fält, rättade felplacerade metoder, tog bort en tillfällig reservlösning i `AddRecipe` och ändrade varningstexten så att den matchar Story 3. |
-| AYSHA_FYLLER_I | Aysha fyller i om AI användes. Annars: "Ingen AI användes". | `WeekHelper`, `ShoppingListBuilder` | AYSHA_FYLLER_I |
+| ChatGPT (OpenAI, chatt) | Jag använde ChatGPT för att få hjälp med C#, förstå kod och lösa problem i projektet. Jag fick också hjälp med att utveckla och förbättra funktionaliteten för veckoplanering och inköpslistan samt med dokumentationen. | `WeekHelper.cs`, `ShoppingListBuilder.cs`, `README.md` och projektdokumentationen. | Jag granskade AI:s förslag och jämförde dem med projektets krav. Jag kontrollerade koden och funktionerna för att förstå hur de fungerade och att de passade in i projektet. |
 
 ## Tekniker
 
