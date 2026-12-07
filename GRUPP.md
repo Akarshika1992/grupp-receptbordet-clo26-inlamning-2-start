@@ -25,7 +25,7 @@
 | Namn | Git-namn (`user.name`) | Ansvar i koden | Ansvar i dokument (README, GRANSKNINGSNOTIS, log) |
 |------|------------------------|----------------|---------------------------------------------------|
 | Akarshika | Akarshika, Akarshika1992| Se ovan | README, GRANSKNINGSNOTIS, peer_review_log |
-| Aysha | Aysha, Aysha-Nihal| WeekHelper, ShoppingListBuilder | Kanban-tavlan |
+| Aysha | Aysha| WeekHelper, ShoppingListBuilder | Kanban-tavlan |
 
 ## Kanban
 
