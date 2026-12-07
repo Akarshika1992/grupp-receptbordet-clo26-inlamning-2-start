@@ -1,182 +1,228 @@
-# Inlämning 2: Grupparbete
+# Receptbordet: receptprogram för S/K Ummis AB
 
-> Projektnamn: [ändra till ert projektnamn]
-
----
-
-## Börja här
-
-Det här repot innehåller tolv projektmallar: fyra projekt (Hushållsbudget, Träningsbok, Sportstatistik, Recept) i tre gränssnitt (konsol, MVC, Blazor). Ni använder **en**.
-
-1. **Forka repot.** Klicka på **Fork** uppe till höger på repots GitHub-sida, och välj ert eget konto. **Reponamnet måste innehålla gruppens namn** (samma som i `GRUPP.md`), till exempel `grupp-kodkrigarna-clo26-inlamning-2-start`. Ändra namnet i fork-dialogen eller under **Settings** innan ni klonar.
-2. **Klona er fork** (inte originalrepot): `git clone https://github.com/<ert-användarnamn>/<repo-namn>.git`. Välj sedan ett projekt och ett gränssnitt, och radera de elva andra mapparna och deras rader i `Projekt.slnx`. Kör `dotnet build Projekt.slnx`. Finns det kvar rader för borttagna mappar går bygget sönder. Committa och pusha ändringarna till **er fork**.
-3. **Bjud in dina gruppkollegor och `marcusjobb`** som medarbetare: **Settings → Collaborators → Add people**.
-4. **Sätt upp en kanban** i Trello eller GitHub Projects. Bjud in `marcusjobb` så att läraren ser den.
-5. **Fyll i `GRUPP.md`**: gruppnamn, medlemmar, valt projekt, valt databas, kanban-länk och era gruppregler.
-6. **Bygg och kör:** `dotnet build`, sedan `dotnet run --project <ert projekt>`.
-7. **Kontrollera innan inlämning:** gå igenom [GATES.md](GATES.md) och kör [KODKONTROLL_PROMPT.md](KODKONTROLL_PROMPT.md) mot er kod.
-8. **Lämna in:** ladda ner zippen från er fork (**Code → Download ZIP**, på branchen `main`), och lämna in den på Classroom. En zip per grupp, och filen heter som er fork, till exempel `grupp-kodkrigarna-clo26-inlamning-2-start.zip`.
-
-**Reflektionen** skriver ni var för sig, i en egen fil som heter `<förnamn>-reflektion.md` (till exempel `marcus-reflektion.md`), och lämnar in den privat på Classroom. Namn, grupp och projekt står överst i filen. Den ligger inte i repot.
-
-**AI-stöd.** Kodkontrollen är en prompt som ni kör mot er egen kod: [KODKONTROLL_PROMPT.md](KODKONTROLL_PROMPT.md). Att köra den räknas som AI-stöd, och ska deklareras i README:n.
-
-**Testning och granskning** loggas i `peer_review_log.md`. Allt som krånglar, glitchar eller buggar loggas där, med hur det lösts.
-
-**README:n skriver ni själva.** Mallen är ett skelett. AI får användas, men det ska deklareras. Att köra kodkontrollen räknas också som AI-stöd.
-
-**Anpassa README:n till er presentation av projektet.** Skriv om den så att den beskriver ert projekt och era val, och inte står samma sak som mallen. Ta bort alla hakparenteser, instruktionstexter och kommentarer som bara hör till mallen.
-
-**Git:** gör varje commit med er egen identitet (`git config user.name` och `user.email`). Använd gärna GitHubs noreply-adress som e-post, så att er privata adress inte syns. Skriv inte om historiken (inga force-push eller squash på `main`). Läraren läser bidrag ur git-historiken.
-
-**Er fork kan vara publik.** Lägg aldrig hemligheter eller personuppgifter i repot.
-
-Koden ska följa Clean Code, DRY, SRP och SoC. Namn på klasser, metoder, variabler och tabeller är på engelska, men utskrifter och kommentarer är på svenska. Ingen connectionstring i koden. Minst tre commits.
-
----
-
-## Så kör du projektet
-
-### Databas
-
-Ni väljer databas själva: SQLite, MySQL, SQL Server, PostgreSQL, MongoDB eller en minnesdatabas. Motivera valet i reflektionen. Läraren kör er kod mot en egen, tom databas, så er kod måste bygga och seeda allt själv.
-
-**A. SQLite (en fil, ingen server).** Enklast att komma igång med:
-```bash
-dotnet add package Microsoft.EntityFrameworkCore.Sqlite
-```
-Connectionstringen blir till exempel `Data Source=projekt.db`. Använd en **relativ** sökväg, inte `C:\...`.
-
-**B. MongoDB lokalt med Docker** (kräver Docker Desktop eller Docker Engine):
-```bash
-docker run -d -p 27017:27017 --name mongo mongo:latest
-dotnet add package MongoDB.Driver
-```
-Connectionstringen blir `mongodb://localhost:27017`.
-
-**C. MongoDB Atlas i molnet** (gratis konto, ingen installation):
-1. Skapa ett konto på [mongodb.com/atlas](https://www.mongodb.com/cloud/atlas/register).
-2. Skapa ett gratiskluster (M0). Välj närmaste region.
-3. Under **Database Access**: skapa en databasanvändare med ett eget lösenord. Spara lösenordet.
-4. Under **Network Access**: lägg till er egen IP-adress (**Add Current IP Address**).
-5. Under **Database → Connect → Drivers**: kopiera connectionstringen. Den börjar med `mongodb+srv://`. Byt ut `<password>` mot ert lösenord.
-6. Installera drivrutinen: `dotnet add package MongoDB.Driver`.
-
-Atlas gränssnitt ändras ibland, så gå efter de rubriker som finns där.
-
-**D. MySQL med Docker:**
-```bash
-docker run -d --name mysql -e MYSQL_ROOT_PASSWORD=<ert lösenord> -p 3306:3306 mysql:8
-dotnet add package Pomelo.EntityFrameworkCore.MySql
-```
-Connectionstringen blir till exempel `server=localhost;port=3306;user=root;password=<ert lösenord>;database=projekt`.
-
-**E. PostgreSQL med Docker:**
-```bash
-docker run -d --name postgres -e POSTGRES_PASSWORD=<ert lösenord> -p 5432:5432 postgres:16
-dotnet add package Npgsql.EntityFrameworkCore.PostgreSQL
-```
-Connectionstringen blir till exempel `Host=localhost;Port=5432;Username=postgres;Password=<ert lösenord>;Database=projekt`.
-
-**F. SQL Server med Docker:**
-```bash
-docker run -d --name sqlserver -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD=<ett starkt lösenord> -p 1433:1433 mcr.microsoft.com/mssql/server:2022-latest
-dotnet add package Microsoft.EntityFrameworkCore.SqlServer
-```
-Connectionstringen blir till exempel `Server=localhost,1433;User Id=sa;Password=<ett starkt lösenord>;TrustServerCertificate=True;Database=projekt`.
-
-**G. Minnesdatabas (EF Core InMemory).** Data försvinner när programmet stängs, så programmet bygger och seedar vid varje start:
-```bash
-dotnet add package Microsoft.EntityFrameworkCore.InMemory
-```
-
-Lösenorden ovan är platshållare. Lägg dem aldrig i koden eller i repot, bara i user-secrets.
-
-### Connectionstring (user-secrets)
-
-Connectionstringen ligger aldrig i koden, aldrig i repot och aldrig i zippen. Den sparas i en secrets-fil på er dator:
-
-```bash
-dotnet user-secrets init --project <ert projekt>
-dotnet user-secrets set "DB_CONNECTION" "<er connectionstring>" --project <ert projekt>
-```
-
-Läraren kör er kod mot sin egen Docker-server och sätter connectionstringen själv. Ni lämnar ingen connectionstring. Er kod måste därför bygga och seeda hela databasen själv vid första start.
-
-### Starta programmet
-
-```bash
-dotnet run --project <ert projekt, till exempel Hushallsbudget>
-```
-
-Vid första start skapar programmet databasen och lägger in exempeldata, om databasen är tom.
-
----
+Grupp Receptbordet (Akarshika och Aysha), kursuppgift Inlämning 2. Företaget och beställaren är fiktiva.
 
 ## Upplägg
 
-- **Gränssnitt:** [konsol / Blazor / MVC]
-- **Databas:** [SQLite / MySQL / SQL Server / PostgreSQL / MongoDB / minnesdatabas]
-- **App:** [kort beskrivning]
+- **Gränssnitt:** konsol
+- **Databas:** PostgreSQL 16 (körs i Docker), via EF Core
+- **App:** Ett hushåll sparar recept med ingredienser, planerar veckans måltider, får en summerad inköpslista och får varning när en receptkategori används för ofta under en vecka.
+
+## Så kör du projektet
+
+1. Starta en PostgreSQL-databas, till exempel med Docker:
+   ```bash
+   docker run -d --name postgres -e POSTGRES_PASSWORD=ETT_LÖSENORD -e POSTGRES_DB=recept -p 5433:5432 postgres:16
+   ```
+2. Spara connectionstringen i user-secrets. Den ligger aldrig i koden eller i repot:
+   ```bash
+   dotnet user-secrets init --project Recept-Konsol
+   dotnet user-secrets set "DB_CONNECTION" "Host=localhost;Port=5433;Database=recept;Username=postgres;Password=ETT_LÖSENORD" --project Recept-Konsol
+   ```
+3. Kör programmet:
+   ```bash
+   dotnet run --project Recept-Konsol
+   ```
+
+Vid första start skapar programmet tabellerna och lägger in exempeldata (sex kategorier, kocken Kim och två recept) om databasen är tom. Inga manuella steg behövs utöver user-secrets. Saknas `DB_CONNECTION`, eller går databasen inte att nå, visar programmet ett tydligt felmeddelande i stället för att krascha.
+
+## Gränssnitt: menyflöde
+
+```
+Recept (huvudmeny)
+├── 1 Lista recept          ├── 6 Lägg till kock
+├── 2 Lägg till recept      ├── 7 Lista kockar
+├── 3 Visa ett recept       ├── 8 Visa recept för annat antal portioner
+├── 4 Ta bort recept (j/n)  ├── 9 Kategorier och gränser
+├── 5 Sök på ingrediens     └── 10 Veckoplan och inköpslista
+```
+
+Menyerna i `UI/` är färdiga från startkoden. Vi har bara lagt till frågor om kategori, kock och anteckning, och visning av veckogränsen.
 
 ## UML-klassdiagram
 
-<!-- Ersätt klassen Ersatt med era egna klasser och relationer. Mermaid behöver minst en klass för att rendera. -->
 ```mermaid
 classDiagram
-    class Ersatt {
-        +Egenskap
+    class Recipe {
+        +int Id
+        +string Name
+        +int Servings
+        +string Note
+        +int CategoryId
+        +int ChefId
     }
+    class Ingredient {
+        +int Id
+        +int RecipeId
+        +string Name
+        +decimal Amount
+        +string Unit
+    }
+    class Chef {
+        +int Id
+        +string FirstName
+    }
+    class Category {
+        +int Id
+        +string Name
+        +int WeeklyLimit
+    }
+    class PlannedMeal {
+        +int Id
+        +DateOnly Date
+        +int RecipeId
+    }
+    class IssuedWarning {
+        +int Id
+        +int CategoryId
+        +int WeekYear
+        +int WeekNumber
+        +int Percent
+    }
+    class IRecipeRepository {
+        <<interface>>
+    }
+    class EfRecipeRepository
+    class ReceptDbContext
+    class RepositoryFactory
+    class DatabaseInitializer
+    class ICategoryService {
+        <<interface>>
+    }
+    class CategoryService
+    class IMealPlanService {
+        <<interface>>
+    }
+    class MealPlanService
+    class IRecipeCalculator {
+        <<interface>>
+    }
+    class RecipeCalculator
+    class WeekHelper
+    class ShoppingListBuilder
+
+    Recipe "1" --> "*" Ingredient
+    Recipe "*" --> "1" Category
+    Recipe "*" --> "0..1" Chef
+    PlannedMeal "*" --> "1" Recipe
+    IRecipeRepository <|.. EfRecipeRepository
+    EfRecipeRepository ..> ReceptDbContext
+    RepositoryFactory ..> EfRecipeRepository : skapar
+    RepositoryFactory ..> DatabaseInitializer : anropar
+    ICategoryService <|.. CategoryService
+    IMealPlanService <|.. MealPlanService
+    IRecipeCalculator <|.. RecipeCalculator
+    CategoryService --> IRecipeRepository
+    MealPlanService --> IRecipeRepository
+    MealPlanService ..> WeekHelper
+    MealPlanService ..> ShoppingListBuilder
 ```
 
-Kort förklaring: [vad är klass, vad är relation, varför ser det ut så här?]
+**Förklaring:** Rutorna är klasser och interface, pilarna är relationer. Modellerna (överst) beskriver datan: ett recept har många ingredienser, en kategori och högst en kock. Menyerna pratar bara med interface (`IRecipeRepository` och tjänsterna), och därför kan databasen bytas utan att menyerna ändras. `EfRecipeRepository` är den enda klassen som pratar med databasen. Reglerna ligger i tjänsterna, så att varje klass har ett tydligt ansvar (SRP). Menyklasserna i `UI/` är utelämnade för att diagrammet ska vara läsbart.
 
 ## Refactoring-logg
 
-Minst tre förbättringar i er egen kod, före och efter:
+### 1. Omräkning av portioner
 
-### 1. [Vad ändrade ni?]
-
-- **Problem:**
+- **Problem:** `ScaleIngredients` returnerade originalmängderna, så 2,5 dl för 4 portioner blev aldrig 1,25 dl för 2.
 - **Före:**
+  ```csharp
+  public List<Ingredient> ScaleIngredients(Recipe recipe, int servings) => recipe.Ingredients;
+  ```
 - **Efter:**
-- **Varför blev det bättre?**
+  ```csharp
+  decimal factor = (decimal)servings / recipe.Servings;
+  return recipe.Ingredients
+      .Select(i => new Ingredient { Name = i.Name, Amount = i.Amount * factor, Unit = i.Unit })
+      .ToList();
+  ```
+- **Varför blev det bättre?** Regeln följer Story 1. Nya objekt skapas, så receptets egna ingredienser ändras aldrig, och vi avrundar inte förrän mängden visas, så avrundningsfel inte byggs på.
 
-### 2. [...]
+### 2. Läsbara mängder
 
-### 3. [...]
+- **Problem:** Mängder visades som `2,50 dl` i stället för `2,5 dl` (önskemål 1).
+- **Före:**
+  ```csharp
+  public string FormatAmount(decimal amount, string unit) => $"{amount:F2} {unit}";
+  ```
+- **Efter:**
+  ```csharp
+  decimal rounded = decimal.Round(amount, 2, MidpointRounding.AwayFromZero);
+  return $"{rounded.ToString("0.##", Swedish)} {unit}".TrimEnd();
+  ```
+- **Varför blev det bättre?** Högst två decimaler och inga onödiga nollor, med svensk decimalkomma oavsett datorns inställningar.
+
+### 3. Samma regel på ett ställe: reservkategorin
+
+- **Problem:** Regeln "recept utan kategori hamnar i Övrigt" fanns tillfälligt i `AddRecipe` i repositoryt, medan menyn och tjänsten också hanterar kategorier. Regeln låg på två ställen.
+- **Före:**
+  ```csharp
+  if (recipe.CategoryId == 0)
+  {
+      recipe.CategoryId = db.Categories.Single(c => c.Name == Category.FallbackName).Id;
+  }
+  db.Recipes.Add(recipe);
+  ```
+- **Efter:**
+  ```csharp
+  db.Recipes.Add(recipe);
+  ```
+- **Varför blev det bättre?** Menyn frågar nu alltid efter kategori, så reservlösningen behövdes inte längre. Namnet "Övrigt" finns på ett enda ställe (`Category.FallbackName`), och repositoryt sparar bara data (SRP).
 
 ## Fält och data
 
-Gå igenom varje fält i datamodellen. Behåll de fält programmet behöver och ta bort resten, både ur koden och ur databasen. Motivera varje fält, oavsett om ni behåller eller tar bort det.
-
 | Entitet | Fält | Behålls / tas bort | Motivering |
 |---------|------|--------------------|------------|
-| | | | |
+| Recipe | Id | Behålls | Primärnyckel, behövs för att hitta, visa och ta bort ett recept. |
+| Recipe | Name | Behålls | Krav i beställningen. |
+| Recipe | Servings | Behålls | Krav, och behövs för att räkna om mängder. |
+| Recipe | Note | Behålls | Valfri anteckning enligt beställningen, därför nullbar. |
+| Recipe | CategoryId | Behålls | Varje recept har en kategori, och veckogränsen räknar per kategori. |
+| Recipe | ChefId | Behålls | Kocken som skapade receptet. Nullbar, så ett recept kan finnas utan kock. |
+| Ingredient | Id | Behålls | Primärnyckel i relationsdatabasen. |
+| Ingredient | RecipeId | Behålls | Kopplar ingrediensen till sitt recept. |
+| Ingredient | Name, Amount, Unit | Behålls | Krav: namn, mängd och enhet. |
+| Chef | Id | Behålls | Primärnyckel. |
+| Chef | FirstName | Behålls | Beställningen säger att förnamn räcker. |
+| Chef | LastName | Tas bort | Behövs inte i någon funktion, och förnamn räcker enligt beställningen. |
+| Chef | BirthDate | Tas bort | Ingen funktion använder det. Personuppgift som vi inte behöver. |
+| Chef | HairColor | Tas bort | Ingen funktion använder det. |
+| Chef | HeightCm | Tas bort | Ingen funktion använder det. |
+| Chef | Religion | Tas bort | Känslig personuppgift utan någon funktion. Repot kan vara publikt, så vi samlar inte in den. |
+| Category | Id, Name | Behålls | Krav: kategorier, standardlista och egna. Namnet är unikt. |
+| Category | WeeklyLimit | Behålls | Högsta antal gånger per vecka (krav 5). Nullbar: ingen gräns är ett giltigt läge. |
+| PlannedMeal | Id | Behålls | Primärnyckel. |
+| PlannedMeal | Date | Behålls | Dagen då receptet planeras. Veckan räknas ut ur datumet. |
+| PlannedMeal | RecipeId | Behålls | Vilket recept som planeras. Receptets namn slås upp via id, så det lagras bara en gång. |
+| IssuedWarning | Id | Behålls | Primärnyckel. |
+| IssuedWarning | CategoryId, WeekYear, WeekNumber, Percent | Behålls | Minns vilken varning som visats för vilken kategori och vecka, så att samma varning inte visas två gånger (önskemål 4). Kombinationen är unik. |
 
 ## Designmönster
 
 | Mönster | Var i koden | Varför |
 |---------|-------------|--------|
-| | | |
+| Factory | `Data/RepositoryFactory.cs` | Skapar databasinställningarna, initierar och seedar databasen och returnerar ett `IRecipeRepository`. `Program.cs` behöver inte känna till databasklassen. |
+| Repository | `Services/IRecipeRepository.cs`, `Data/EfRecipeRepository.cs` | All databasåtkomst ligger på ett ställe. Menyer och tjänster pratar bara med interfacet. |
+| Interface | `IRecipeRepository`, `ICategoryService`, `IMealPlanService`, `IRecipeCalculator` | Menyerna är beroende av kontrakt, inte av konkreta klasser. |
 
-Mönster ni valt bort: [ange vilka och varför]
+**Mönster vi valt bort:** Builder och Observer. Builder behövdes inte, eftersom recept med många ingredienser skapas med en vanlig objektinitierare. Observer hade gjort varningarna friare från `MealPlanService`, men det finns bara en mottagare (menyn), så ett vanligt metodanrop som returnerar varningarna var enklare. Priset är att varningsreglerna ligger i tjänsten.
 
 ## Granskning
 
 - Granskningsnotis: [GRANSKNINGSNOTIS.md](GRANSKNINGSNOTIS.md)
+- Test- och problemlogg: [peer_review_log.md](peer_review_log.md)
 
 ## AI-deklaration
 
-AI-stöd ska deklareras. Fyll i tabellen, och skriv vad ni själva granskat och ändrat.
-
 | Verktyg | Vad användes det till | Vilka filer / delar | Vad ändrades efter granskning |
 |---------|-----------------------|---------------------|-------------------------------|
-| | | | |
-
-Om ni inte använt AI: skriv "Ingen AI användes".
+| Claude (Anthropic, chatt) | Förklaringar och kodförslag. Utkast till dokument. | Models, `ReceptDbContext`, `EfRecipeRepository`, `RepositoryFactory`, `DatabaseInitializer`, `CategoryService`, `MealPlanService`, `RecipeCalculator`, README, GRUPP, peer_review_log | Vi testade varje del för hand mot storyerna, tog bort onödiga Chef-fält, rättade felplacerade metoder, tog bort en tillfällig reservlösning i `AddRecipe` och ändrade varningstexten så att den matchar Story 3. |
+| AYSHA_FYLLER_I | Aysha fyller i om AI användes. Annars: "Ingen AI användes". | `WeekHelper`, `ShoppingListBuilder` | AYSHA_FYLLER_I |
 
 ## Tekniker
 
 - C# / .NET 10
-- [Lägg till de paket ni använt]
+- Microsoft.EntityFrameworkCore 10.0.0
+- Npgsql.EntityFrameworkCore.PostgreSQL 10.0.0
+- Microsoft.Extensions.Configuration.UserSecrets
+- PostgreSQL 16 (Docker)
