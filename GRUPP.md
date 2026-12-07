@@ -1,48 +1,47 @@
 # Gruppen
 
-> Fyll i det här innan ni börjar koda. Läraren använder filen för att veta vem som gjort vad.
-
 ## Grupp
 
-- **Gruppnamn:**
-- **Projekt:** (Hushållsbudget, Träningsbok, Sportstatistik eller Recept)
-- **Databas:** (SQLite, MySQL, SQL Server, PostgreSQL, MongoDB eller minnesdatabas, och kort varför)
-- **Databastyp i Inlämning 1 (fil eller server, för varje person):** (måste skilja sig från er databastyp nu)
-- **Gränssnitt:** (konsol, Blazor eller MVC)
+- **Gruppnamn:** Receptbordet
+- **Projekt:** Recept
+- **Databas:** PostgreSQL (databasserver, körs i Docker). Vi valde en serverdatabas eftersom
+  båda använde SQLite i Inlämning 1 och databastypen måste skilja sig. PostgreSQL passar
+  receptdatan, som har tydliga relationer (recept, ingredienser, kategorier, veckoplan),
+  och används med EF Core, inte ADO.NET.
+- **Databastyp i Inlämning 1 (fil eller server, för varje person):**
+  - Akarshika: fildatabas (SQLite)
+  - Aysha: fildatabas (SQLite)
+- **Gränssnitt:** konsol
 
 ## Medlemmar
 
 | Namn | Roll i gruppen | Ansvar i koden (vilka klasser/delar) |
 | ---- | -------------- | ------------------------------------ |
-|      |                |                                      |
-|      |                |                                      |
+| Akarshika | Databas och tjänster | Models, ReceptDbContext, EfRecipeRepository, RepositoryFactory, DatabaseInitializer, CategoryService, MealPlanService, RecipeCalculator, menyändringar |
+| Aysha | Hjälpklasser | WeekHelper (veckor som börjar på måndag), ShoppingListBuilder (summerad inköpslista) |
 
 ## Vem gjorde vad
 
-Skriv in varje persons git-namn exakt som det står i `git config user.name`. Skriv ingen e-postadress här. Läraren använder tabellen mot git-historiken. Beskriv ansvaret konkret: vilka klasser, menyer, tester eller dokument.
-
 | Namn | Git-namn (`user.name`) | Ansvar i koden | Ansvar i dokument (README, GRANSKNINGSNOTIS, log) |
 |------|------------------------|----------------|---------------------------------------------------|
-| | | | |
-| | | | |
+| Akarshika | Akarshika, Akarshika1992| Se ovan | README, GRANSKNINGSNOTIS, peer_review_log |
+| Aysha | Aysha| WeekHelper, ShoppingListBuilder | Kanban-tavlan |
 
 ## Kanban
 
-- **Verktyg:** (Trello eller GitHub Projects)
-- **Länk:**
+- **Verktyg: **GitHub Projects
+- **Länk:** https://github.com/users/Akarshika1992/projects/1/views/1
 - **Inbjudan till `marcusjobb` bekräftad:** [ ] ja
 
 ## Gruppregler
 
-Skriv minst fem regler som ni faktiskt kommer att följa.
-
-1. Hur ofta ni syncar (datum/tid):
-2. Hur ni gör branch och merge (till exempel en branch per uppgift, och ingen push direkt på `main` utan att den andra läst):
-3. Hur ni fördelar uppgifter (kanban, och en uppgift per person i taget):
-4. Hur ni hanterar oenighet i kod (vem avgör, och vad gäller om ni inte blir överens):
-5. Hur ni använder AI tillsammans (vad som får genereras, och hur ni granskar det):
+1. Vi synkar när någon har pushat och innan vi börjar på något nytt (`git pull`).
+2. Aysha arbetar på en egen branch och går in i `main` via pull request, som ägaren av repot granskar och mergar. Vi skriver inte om historiken.
+3. Uppgifterna fördelas på kanban-tavlan, och vi tar en uppgift var i taget.
+4. Vid oenighet i kod diskuterar vi och väljer den enklaste lösningen som uppfyller kravet. Om vi inte blir överens avgör den som äger filen.
+5. AI (Claude) används för förklaringar och kodförslag. Vi läser och testar allt innan det committas, och allt deklareras i README.
 
 ## Kanban-status vid inlämning
 
-- Antal kort i Done:
-- Antal kort kvar i Backlog:
+- Antal kort i Done: <antal>
+- Antal kort kvar i Backlog: <antal>
