@@ -33,6 +33,10 @@
 | P7 | 2026-12-06 | glitch | Akarshika | Varningarna visades inte vid test, eftersom testdatumen skrevs som 2016 i stället för 2026 och hamnade i fel vecka | Varning vid 80 och 100 procent | löst | Rensade testdata och planerade om med 2026-datum, varningarna fungerade |
 | P8 | 2026-12-05 | krångel | Akarshika | PostgreSQL-containern var stoppad efter omstart, så programmet kunde inte ansluta | Programmet ansluter | löst | docker start postgres |
 | P9 | 2026-12-04 | quirk | Akarshika | Commits finns under två namn, Akarshika och Akarshika1992, på grund av olika git-inställningar | Ett namn | accepterat | Båda namnen står i GRUPP.md. Historiken är inte omskriven |
+| P10 | 2026-12-06 | hassle | Aysha | Vid testning av ShoppingListBuilder visades ett felmeddelande eftersom inställningen `DB_CONNECTION` saknades. | Applikationen ansluter till databasen och startar utan fel. | solved | Konfigurerade databasanslutningen med user-secrets och verifierade att applikationen kunde ansluta till databasen. |
+| P11 | 2026-12-06 | hassle | Aysha | Shikas repository visades inte i listan när jag försökte koppla det till GitHub Project. Jag kunde bara se mina egna tre repositories, trots att Shika hade lagt till mig som samarbetspartner. | Shikas repository ska visas så att det kan kopplas till projektbordet. | löst | Kontrollerade behörigheterna och projektinställningarna och kopplade rätt repository. |
+| P12 | 2026-12-06 | glitch | Aysha | När man klickade på ett kort i projektbordet öppnades det gamla Skogsäventyret-repositoryt i stället för Receptbordet-repositoryt. | Korten ska vara kopplade till rätt Receptbordet-repository. | löst | Ändrade kopplingen så att projektkorten öppnar rätt repository. |
+
 
 **Typer:**
 - **Glitch:** något som bara händer ibland.
@@ -71,13 +75,29 @@
 - **Verifierad av:** Akarshika. Varningen vid 80 % kom på fjärde måltiden och vid 100 % på femte, och den visades inte igen på den sjätte.
 - **Status:** löst
 
+
+### P10: Saknad inställning för databasanslutning vid testning
+
+- **Typ:** krångel
+- **Hittad av:** Aysha
+- **Datum:** 2026-12-06
+- **Steg för att återskapa:** Starta applikationen utan att konfigurera `DB_CONNECTION` i user-secrets.
+- **Förväntat:** Applikationen ansluter till PostgreSQL-databasen och startar normalt.
+- **Faktiskt:** Applikationen visar felmeddelandet: `DB_CONNECTION saknas. Se README, avsnittet om user-secrets.`
+- **Orsak (om ni vet den):** Inställningen för databasanslutningen saknades i den lokala miljön.
+- **Åtgärd:** Konfigurerade databasanslutningen med user-secrets.
+- **Verifierad av:** Aysha. Applikationen kunde ansluta till databasen efter konfigurationen.
+- **Status:** löst
+
+
+
 Övriga ärenden finns i tabellen ovan.
 
 ---
 
 ## Sammanfattning
 
-- Antal ärenden totalt: 9
-- Antal lösta: 7
+- Antal ärenden totalt: 12
+- Antal lösta: 11
 - Antal accepterade (kvar, med motivering): 1 (P9, historiken får inte skrivas om)
 - Vad tog längst tid, och vad skulle ni göra annorlunda nästa gång: Git och SSH, samt att få paketen i rätt version, tog längst tid. Nästa gång kontrollerar vi paketens versioner mot .NET-versionen först och skapar pull requests i den egna forken från början.
