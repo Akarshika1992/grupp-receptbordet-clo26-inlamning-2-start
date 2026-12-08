@@ -25,7 +25,7 @@
 | Namn | Git-namn (`user.name`) | Ansvar i koden | Ansvar i dokument (README, GRANSKNINGSNOTIS, log) |
 |------|------------------------|----------------|---------------------------------------------------|
 | Akarshika | Akarshika, Akarshika1992| Se ovan | README, GRANSKNINGSNOTIS, peer_review_log |
-| Aysha | Aysha| WeekHelper, ShoppingListBuilder | Kanban-tavlan |
+| Aysha | Aysha, Aysha-Nihal| WeekHelper, ShoppingListBuilder | Kanban-tavlan |
 
 ## Kanban
 
@@ -39,7 +39,7 @@
 2. Aysha arbetar på en egen branch och går in i `main` via pull request, som ägaren av repot granskar och mergar. Vi skriver inte om historiken.
 3. Uppgifterna fördelas på kanban-tavlan, och vi tar en uppgift var i taget.
 4. Vid oenighet i kod diskuterar vi och väljer den enklaste lösningen som uppfyller kravet. Om vi inte blir överens avgör den som äger filen.
-5. AI (Claude) används för förklaringar och kodförslag. Vi läser och testar allt innan det committas, och allt deklareras i README.
+5. 5. AI (Claude och ChatGPT) används för förklaringar, kodförslag och dokumentationshjälp. Vi läser och testar allt innan det committas, och allt deklareras i README.
 
 ## Kanban-status vid inlämning
 
