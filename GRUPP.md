@@ -31,7 +31,7 @@
 
 - **Verktyg: **GitHub Projects
 - **Länk:** https://github.com/users/Akarshika1992/projects/1/views/1
-- **Inbjudan till `marcusjobb` bekräftad:** [ ] ja
+- **- **Inbjudan till `marcusjobb`:** accepterad.
 
 ## Gruppregler
 
@@ -43,5 +43,5 @@
 
 ## Kanban-status vid inlämning
 
-- Antal kort i Done: <antal>
-- Antal kort kvar i Backlog: <antal>
+- Antal kort i Done: 16
+- Antal kort kvar i Backlog: 3
