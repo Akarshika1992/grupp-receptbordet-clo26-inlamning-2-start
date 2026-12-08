@@ -29,14 +29,14 @@
 | P3 | 2026-12-04 | krångel | Akarshika | git push gav "Repository not found" efter att repot döpts om | Push fungerar | löst | Rättade remote-adressen med git remote set-url |
 | P4 | 2026-12-04 | bugg | Akarshika | Bygget gav CS1061: Recipe saknade Category och Chef eftersom modellfilerna inte var uppdaterade | Bygget går igenom | löst | Ersatte modellfilerna med de utökade versionerna |
 | P5 | 2026-12-05 | bugg | Akarshika | Terminalkommandon klistrades in i IRecipeRepository.cs och hjälpmetoder hamnade inuti PrintRecipe, så bygget föll | Bygget går igenom | löst | Ersatte filerna med rena versioner |
-| P6 | 2026-12-06 | krångel | Akarshika | Aysha öppnade en pull request mot lärarens repo (marcusjobb:main) i stället för vår fork, med 676 ändrade filer | PR i vår egen fork | löst | En ny PR skapades i vår fork. Aysha stängde PR #6 i lärarens repo ||
+| P6 | 2026-12-06 | krångel | Akarshika | Aysha öppnade en pull request mot lärarens repo (marcusjobb:main) i stället för vår fork, med 676 ändrade filer | PR i vår egen fork | löst | En ny PR skapades i vår fork. Aysha stängde PR #6 i lärarens repo |
 | P7 | 2026-12-06 | glitch | Akarshika | Varningarna visades inte vid test, eftersom testdatumen skrevs som 2016 i stället för 2026 och hamnade i fel vecka | Varning vid 80 och 100 procent | löst | Rensade testdata och planerade om med 2026-datum, varningarna fungerade |
 | P8 | 2026-12-05 | krångel | Akarshika | PostgreSQL-containern var stoppad efter omstart, så programmet kunde inte ansluta | Programmet ansluter | löst | docker start postgres |
 | P9 | 2026-12-04 | quirk | Akarshika | Commits finns under två namn, Akarshika och Akarshika1992, på grund av olika git-inställningar | Ett namn | accepterat | Båda namnen står i GRUPP.md. Historiken är inte omskriven |
-| P10 | 2026-12-06 | hassle | Aysha | Vid testning av ShoppingListBuilder visades ett felmeddelande eftersom inställningen `DB_CONNECTION` saknades. | Applikationen ansluter till databasen och startar utan fel. | solved | Konfigurerade databasanslutningen med user-secrets och verifierade att applikationen kunde ansluta till databasen. |
-| P11 | 2026-12-06 | hassle | Aysha | Shikas repository visades inte i listan när jag försökte koppla det till GitHub Project. Jag kunde bara se mina egna tre repositories, trots att Shika hade lagt till mig som samarbetspartner. | Shikas repository ska visas så att det kan kopplas till projektbordet. | löst | Kontrollerade behörigheterna och projektinställningarna och kopplade rätt repository. |
+| P10 | 2026-12-06 | krångel | Aysha | Vid testning av ShoppingListBuilder visades ett felmeddelande eftersom inställningen `DB_CONNECTION` saknades. | Applikationen ansluter till databasen och startar utan fel. | löst | Konfigurerade databasanslutningen med user-secrets och verifierade att applikationen kunde ansluta till databasen. |
+| P11 | 2026-12-06 | krångel | Aysha | Shikas repository visades inte i listan när jag försökte koppla det till GitHub Project. Jag kunde bara se mina egna tre repositories, trots att Shika hade lagt till mig som samarbetspartner. | Shikas repository ska visas så att det kan kopplas till projektbordet. | löst | Kontrollerade behörigheterna och projektinställningarna och kopplade rätt repository. |
 | P12 | 2026-12-06 | glitch | Aysha | När man klickade på ett kort i projektbordet öppnades det gamla Skogsäventyret-repositoryt i stället för Receptbordet-repositoryt. | Korten ska vara kopplade till rätt Receptbordet-repository. | löst | Ändrade kopplingen så att projektkorten öppnar rätt repository. |
-
+| P13 | 2026-12-08 | bugg | Akarshika | Manuell test av Story 1: visa Pannkakor för 2 portioner (menyval 8) gav originalmängderna, till exempel 2,50 dl vetemjöl | 1,25 dl vetemjöl för 2 portioner | löst | RecipeCalculator.cs var fortfarande startkodens version. Ersatte den med omräkning och formatering enligt önskemål 1. Verifierat: 2 portioner ger 1,25 dl vetemjöl och 3 dl mjölk. |
 
 **Typer:**
 - **Glitch:** något som bara händer ibland.
@@ -75,7 +75,6 @@
 - **Verifierad av:** Akarshika. Varningen vid 80 % kom på fjärde måltiden och vid 100 % på femte, och den visades inte igen på den sjätte.
 - **Status:** löst
 
-
 ### P10: Saknad inställning för databasanslutning vid testning
 
 - **Typ:** krångel
@@ -89,7 +88,18 @@
 - **Verifierad av:** Aysha. Applikationen kunde ansluta till databasen efter konfigurationen.
 - **Status:** löst
 
+### P13: Omräkning av portioner fungerade inte
 
+- **Typ:** bugg
+- **Hittad av:** Akarshika
+- **Datum:** 2026-12-08
+- **Steg för att återskapa:** Starta programmet, välj menyval 8, välj Pannkakor och 2 portioner.
+- **Förväntat:** 1,25 dl vetemjöl och 3 dl mjölk (Story 1, önskemål 1).
+- **Faktiskt:** Originalmängderna visades med två decimaler, till exempel 2,50 dl vetemjöl.
+- **Orsak (om ni vet den):** `RecipeCalculator.cs` var fortfarande startkodens version, som returnerar originalmängderna och formaterar med `F2`.
+- **Åtgärd:** Ersatte filen med omräkning (mängd gånger önskat antal delat med receptets portioner) och formatering med högst två decimaler utan onödiga nollor.
+- **Verifierad av:** Akarshika, menyval 8 med 2 portioner gav 1,25 dl vetemjöl, 3 dl mjölk, 1,5 st ägg och 0,13 tsk salt.
+- **Status:** löst
 
 Övriga ärenden finns i tabellen ovan.
 
@@ -97,7 +107,7 @@
 
 ## Sammanfattning
 
-- Antal ärenden totalt: 12
-- Antal lösta: 11
+- Antal ärenden totalt: 13
+- Antal lösta: 12
 - Antal accepterade (kvar, med motivering): 1 (P9, historiken får inte skrivas om)
-- Vad tog längst tid, och vad skulle ni göra annorlunda nästa gång: Git och SSH, samt att få paketen i rätt version, tog längst tid. Nästa gång kontrollerar vi paketens versioner mot .NET-versionen först och skapar pull requests i den egna forken från början.
+- Vad tog längst tid, och vad skulle ni göra annorlunda nästa gång: Git och SSH, samt att få paketen i rätt version, tog längst tid. Nästa gång kontrollerar vi paketens versioner mot .NET-versionen först, skapar pull requests i den egna forken från början och testar varje story för hand direkt när den är byggd, så att fel som P13 upptäcks tidigare.
