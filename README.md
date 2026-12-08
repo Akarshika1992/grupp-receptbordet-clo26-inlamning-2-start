@@ -219,20 +219,22 @@ classDiagram
 
 ## Manuell testning
 
-Testat för hand mot en tom databas (databasen skapades och seedades vid första start).
+Följande scenarier har testats manuellt mot en tom databas. Databasen skapades och seedades automatiskt vid första start. Testerna har genomförts av gruppen och kompletterats genom Marcus kodgranskning.
 
 | Story | Scenario | Resultat |
 |-------|----------|----------|
-| 1 Lägga till recept | Visa Pannkakor för 2 portioner (menyval 8) | TESTA OCH FYLL I (förväntat: 1,25 dl vetemjöl) |
-| 2 Veckans gränser | Söndag 2026-11-15 planeras, vecka 46 och 47 visas | TESTA OCH FYLL I (förväntat: finns i vecka 46, inte i 47) |
-| 3 Varning vid 80 % | Gräns 5 på Efterrätt, fem måltider i vecka 47 | Godkänt: varning vid 80 % på fjärde måltiden och vid 100 % på den femte |
-| 3 Ingen upprepning | Sjätte måltiden i samma vecka | TESTA OCH FYLL I (förväntat: ingen ny varning) |
-| 4 Ta bort kategori | Ta bort "Grill" med två recept | TESTA OCH FYLL I (förväntat: recepten finns kvar i Övrigt) |
-| 5 Bekräfta borttagning | Svara "n" på "Är du säker?" | TESTA OCH FYLL I (förväntat: receptet finns kvar) |
-| 6 Felaktig inmatning | Ogiltigt värde på ett heltalsfält (till exempel år "2026/46") | Godkänt: felmeddelande och ny fråga, ingen krasch |
-| 6 Felaktig inmatning | Mängd "abc" när ett recept läggs till | TESTA OCH FYLL I (förväntat: felmeddelande, ingen ingrediens sparas) |
+| 1 Lägga till recept | Visa Pannkakor för 2 portioner (menyval 8) | Godkänt: 2 portioner visades med 1,25 dl vetemjöl och övriga ingredienser proportionellt omräknade. |
+| 2 Veckans gränser | Söndag 2026-11-15 planeras, vecka 46 och 47 visas | Godkänt: söndagen tillhör vecka 46 och måndagen 2026-11-16 tillhör vecka 47. |
+| 3 Varning vid 80 % | Gräns 5 på Efterrätt, fem måltider i vecka 47 | Godkänt: varning vid 80 % på fjärde måltiden och vid 100 % på den femte. |
+| 3 Ingen upprepning | Sjätte måltiden i samma vecka | Godkänt: ingen ny varning visas efter att båda varningsnivåerna har nåtts. |
+| 4 Ta bort kategori | Ta bort "Grill" med två recept | Godkänt: recepten flyttas till kategorin "Övrigt". |
+| 5 Bekräfta borttagning | Svara "n" på "Är du säker?" | Godkänt: borttagningen avbryts och receptet finns kvar. |
+| 6 Felaktig inmatning | Ogiltigt värde på ett heltalsfält (till exempel år "2026/46") | Godkänt: felmeddelande visas och användaren får försöka igen utan att programmet kraschar. |
+| 6 Felaktig inmatning | Mängd "abc" när ett recept läggs till | Godkänt: felmeddelande visas och ogiltig mängd accepteras inte. |
+| 6 Felaktig inmatning | Ogiltigt antal portioner, datum och kategorival | Godkänt: felaktig inmatning hanteras med felmeddelanden utan programkrasch. |
 
-Kända begränsningar: programmet hindrar inte att fler än fem kockar läggs till (beställningen nämner 1–5 kockar).
+Kända begränsningar: programmet hindrar inte att fler än fem kockar läggs till, trots att beställningen nämner 1–5 kockar. Detta är en känd begränsning som inte har åtgärdats.
+
 
 ## Granskning
 
@@ -241,10 +243,12 @@ Kända begränsningar: programmet hindrar inte att fler än fem kockar läggs ti
 
 ## AI-deklaration
 
+AI-verktyg har använts som stöd under utvecklingen. Gruppen har granskat förslagen, testat funktionerna och ansvarat för den slutliga koden.
+
 | Verktyg | Vad användes det till | Vilka filer / delar | Vad ändrades efter granskning |
 |---------|-----------------------|---------------------|-------------------------------|
 | Claude (Anthropic, chatt) | Skrev förslag på det mesta av koden i Models, Data och Services (databas, repository, fabrik, tjänster, kalkylator), menyändringar och utkast till README, GRUPP.md och peer_review_log. Förklarade begrepp steg för steg. | `ReceptDbContext`, `EfRecipeRepository`, `RepositoryFactory`, `DatabaseInitializer`, `CategoryService`, `MealPlanService`, `RecipeCalculator`, `RecipeMenu`, `CategoryMenu`, dokumenten | Vi byggde och testade koden själva, rättade felplacerade metoder och felklistrade kommandon, tog bort onödiga Chef-fält, tog bort en tillfällig reservlösning i `AddRecipe` och ändrade varningstexten så att den matchar Story 3. |
-| ChatGPT (OpenAI, chatt) | Aysha använde ChatGPT för hjälp med C#, för att förstå kod och för att lösa problem. Hon fick också hjälp att utveckla veckoplaneringen och inköpslistan samt med dokumentationen. | `WeekHelper.cs`, `ShoppingListBuilder.cs`, `README.md` och projektdokumentationen. | Aysha granskade AI:s förslag och jämförde dem med projektets krav. Hon kontrollerade koden och funktionerna för att förstå hur de fungerade och att de passade in i projektet. |
+| ChatGPT (OpenAI, chatt) | Användes för att förstå C#, felsöka problem, få förslag på kodändringar och förbättra dokumentationen. Aysha använde också ChatGPT som stöd vid utveckling av veckoplaneringen och inköpslistan. | `ConsoleInput.cs`, `WeekHelper.cs`, `MealPlanService.cs`, `ShoppingListBuilder.cs`, `README.md` och projektdokumentationen. | Gruppen granskade förslagen och testade ändringarna. Bland annat förbättrades hanteringen av avslutad inmatning, ogiltiga datum och veckonummer. Dokumentationen uppdaterades också. |
 
 ## Tekniker
 

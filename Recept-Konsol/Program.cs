@@ -43,17 +43,24 @@ var mealPlanMenu = new MealPlanMenu(mealPlan, repository, calculator);
 
 Console.WriteLine("Välkommen till Recept!");
 
-new Menu("Recept", exitLabel: "Avsluta")
-    .Add("1", "Lista recept", recipeMenu.ListRecipes)
-    .Add("2", "Lägg till recept", recipeMenu.AddRecipe)
-    .Add("3", "Visa ett recept", recipeMenu.ShowRecipe)
-    .Add("4", "Ta bort recept", recipeMenu.DeleteRecipe)
-    .Add("5", "Sök recept på ingrediens", recipeMenu.SearchByIngredient)
-    .Add("6", "Lägg till kock", recipeMenu.AddChef)
-    .Add("7", "Lista kockar", recipeMenu.ListChefs)
-    .Add("8", "Visa recept för annat antal portioner", recipeMenu.ShowRecipeForServings)
-    .Add("9", "Kategorier och gränser", categoryMenu.Run)
-    .Add("10", "Veckoplan och inköpslista", mealPlanMenu.Run)
-    .Run();
+try
+{
+    new Menu("Recept", exitLabel: "Avsluta")
+        .Add("1", "Lista recept", recipeMenu.ListRecipes)
+        .Add("2", "Lägg till recept", recipeMenu.AddRecipe)
+        .Add("3", "Visa ett recept", recipeMenu.ShowRecipe)
+        .Add("4", "Ta bort recept", recipeMenu.DeleteRecipe)
+        .Add("5", "Sök recept på ingrediens", recipeMenu.SearchByIngredient)
+        .Add("6", "Lägg till kock", recipeMenu.AddChef)
+        .Add("7", "Lista kockar", recipeMenu.ListChefs)
+        .Add("8", "Visa recept för annat antal portioner", recipeMenu.ShowRecipeForServings)
+        .Add("9", "Kategorier och gränser", categoryMenu.Run)
+        .Add("10", "Veckoplan och inköpslista", mealPlanMenu.Run)
+        .Run();
+}
+catch (EndOfStreamException)
+{
+    Console.WriteLine("\nInmatningen avslutades. Programmet stängs.");
+}
 
 Console.WriteLine("Hej då!");

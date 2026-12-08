@@ -18,6 +18,15 @@ public static class WeekHelper
 
     public static DateOnly GetMonday(int year, int week)
     {
+        int weeksInYear = ISOWeek.GetWeeksInYear(year);
+
+        if (week < 1 || week > weeksInYear)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(week),
+                $"År {year} har bara {weeksInYear} veckor.");
+        }
+
         return DateOnly.FromDateTime(
             ISOWeek.ToDateTime(year, week, DayOfWeek.Monday));
     }

@@ -20,13 +20,35 @@ public class MealPlanService : IMealPlanService
 
     public List<string> PlanMeal(int recipeId, DateOnly date)
     {
+        if (date == DateOnly.MinValue || date == DateOnly.MaxValue)
+        {
+            throw new ArgumentException(
+                "Datumet ligger utanför tillåtet datumintervall. Välj ett annat datum.");
+        }
+
         Recipe recipe = _repository.GetRecipe(recipeId)
-            ?? throw new ArgumentException($"Det finns inget recept med nummer {recipeId}.");
+                        ?? throw new ArgumentException($"Det finns inget recept med nummer {recipeId}.");
+
+        // Kontrollera att hela veckan kan beräknas innan måltiden sparas.
+        int weekYear = WeekHelper.GetWeekYear(date);
+        int weekNumber = WeekHelper.GetWeekNumber(date);
+        DateOnly monday = WeekHelper.GetMonday(weekYear, weekNumber);
+
+        try
+        {
+            _ = monday.AddDays(6);
+        }
+        catch (ArgumentOutOfRangeException)
+        {
+            throw new ArgumentException(
+                "Datumet ligger utanför tillåtet datumintervall. Välj ett annat datum.");
+        }
 
         _repository.AddPlannedMeal(new PlannedMeal { Date = date, RecipeId = recipeId });
 
         return CheckCategoryLimit(recipe.CategoryId, date);
     }
+    
 
     public List<PlannedMeal> GetWeekPlan(int year, int weekNumber)
     {

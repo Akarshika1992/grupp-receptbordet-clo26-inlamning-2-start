@@ -11,13 +11,14 @@
 | Fält | Värde |
 |------|-------|
 | Granskad grupp (ni) | Receptbordet |
-| Granskare (grupp, personer) | Ej genomförd |
-| Datum för granskningen | Ej genomförd |
-| Granskaren har bjudits in som medarbetare (ja/nej) | nej (ännu) |
-| Granskningen klar och godkänd av den granskade gruppen (ja/nej, datum) | nej |
+| Granskare (grupp, personer) | Marcus |
+| Datum för granskningen | 2026-12-08 |
+| Granskaren har bjudits in som medarbetare (ja/nej) | Ja |
+| Granskningen klar och godkänd av den granskade gruppen (ja/nej, datum) | Kodgranskning genomförd. Formell status som peer review ej bekräftad. |
 
-**Regel:** en annan grupp måste granska det slutliga resultatet. Två grupper får inte granska varandra.
+**Kommentar:** Marcus accepterade inbjudan som medarbetare och genomförde en kodgranskning av projektet den 8 december 2026. Granskningen dokumenteras i [codereview.md](codereview.md) och [codereview-log.md](codereview-log.md). Det är ännu inte bekräftat om denna granskning uppfyller kursens krav på peer review.
 
+**Regel:** En annan grupp måste granska det slutliga resultatet. Två grupper får inte granska varandra.
 ---
 
 ## Ärenden
