@@ -243,9 +243,7 @@ Kända begränsningar: programmet hindrar inte att fler än fem kockar läggs ti
 
 | Verktyg | Vad användes det till | Vilka filer / delar | Vad ändrades efter granskning |
 |---------|-----------------------|---------------------|-------------------------------|
-
 | Claude (Anthropic, chatt) | Skrev förslag på det mesta av koden i Models, Data och Services (databas, repository, fabrik, tjänster, kalkylator), menyändringar och utkast till README, GRUPP.md och peer_review_log. Förklarade begrepp steg för steg. | `ReceptDbContext`, `EfRecipeRepository`, `RepositoryFactory`, `DatabaseInitializer`, `CategoryService`, `MealPlanService`, `RecipeCalculator`, `RecipeMenu`, `CategoryMenu`, dokumenten | Vi byggde och testade koden själva, rättade felplacerade metoder och felklistrade kommandon, tog bort onödiga Chef-fält, tog bort en tillfällig reservlösning i `AddRecipe` och ändrade varningstexten så att den matchar Story 3. |
-
 | ChatGPT (OpenAI, chatt) | Aysha använde ChatGPT för hjälp med C#, för att förstå kod och för att lösa problem. Hon fick också hjälp att utveckla veckoplaneringen och inköpslistan samt med dokumentationen. | `WeekHelper.cs`, `ShoppingListBuilder.cs`, `README.md` och projektdokumentationen. | Aysha granskade AI:s förslag och jämförde dem med projektets krav. Hon kontrollerade koden och funktionerna för att förstå hur de fungerade och att de passade in i projektet. |
 
 ## Tekniker
