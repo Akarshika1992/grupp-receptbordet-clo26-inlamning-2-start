@@ -85,6 +85,6 @@ Viktigast först. Ingen punkt har en färdig lösning, bara vad som är fel och 
 ### Beslut
 
 - [ ] Godkänd
-- [x] Ändring begärd: R1, R2, R3, R4, R5 och R6 behöver åtgärdas. R7–R11 är bra att ta ställning till, och några av dem kan bli ett beslut i README i stället för en kodändring.
+- Ändring begärd: R1, R2, R3 och R5 har åtgärdats enligt codereview-log.md. R4 och R6 behöver fortfarande åtgärdas. R7–R11 kvarstår som noterade förbättringar/ärenden.
 
-**Godkänd av gruppen:** [gruppnamn och datum, fylls i av gruppen]
+**Godkänd av gruppen:** Receptbordet – granskningen genomgången 2026-12-09. R1, R2, R3 och R5 åtgärdade. R4 och R6 återstår.
