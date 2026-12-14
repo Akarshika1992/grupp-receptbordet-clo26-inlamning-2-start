@@ -2,6 +2,10 @@
 
 namespace Recept.Services;
 
+/// <summary>
+/// Använder ISOWeek för att beräkna veckonummer och veckans måndag enligt ISO 8601.
+/// En vecka börjar på måndag, och veckonumret kan tillhöra ett annat år än kalenderåret.
+/// </summary>
 public static class WeekHelper
 {
     public static int GetWeekNumber(DateOnly date)
