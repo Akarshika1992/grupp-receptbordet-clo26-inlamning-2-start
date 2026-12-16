@@ -58,10 +58,7 @@ public class Menu
         {
             action();
         }
-        catch (NotImplementedException)
-        {
-            ConsoleInput.WriteWarning("Inte implementerat ännu. Den här funktionen ska ni bygga.");
-        }
+     
         catch (ArgumentException ex)
         {
             // Felaktig inmatning som upptäcks i era services: kasta ArgumentException med ett

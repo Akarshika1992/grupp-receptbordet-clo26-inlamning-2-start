@@ -13,7 +13,15 @@ public static class ConsoleInput
     public static string ReadText(string prompt)
     {
         Console.Write($"{prompt}: ");
-        return (Console.ReadLine() ?? "").Trim();
+
+        string? input = Console.ReadLine();
+
+        if (input == null)
+        {
+            throw new EndOfStreamException("Ingen mer inmatning.");
+        }
+
+        return input.Trim();
     }
 
     public static string ReadRequiredText(string prompt)
